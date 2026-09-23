@@ -181,3 +181,60 @@ will produce.
 
 Scoring rate here was ~211 points in 44 game-minutes with **one** TV room and
 **one** elevator in service, which is a useful baseline to beat.
+
+---
+
+## 7. Where the guests go
+
+Read by eye from every counter box in the 12 frames. TV Room 2 and Elevators
+2 and 3 read 0 throughout and are left out.
+
+| frame | real time | Front | Back | TVR1 Waiting / Loaded | Elev 1 Waiting / Loaded | sum | Visitor Counter |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `00` | 15:30:58 | 0 | 0 | 0 / 0 | 0 / 0 | 0 | 0 |
+| `01` | 15:31:32 | 8 | 0 | 18 / 3 | 0 / 0 | 29 | 29 |
+| `02` | 15:31:47 | 10 | 0 | 7 / 21 | 0 / 0 | 38 | 38 |
+| `03` | 15:32:05 | 16 | 0 | 21 / 21 | 0 / 0 | 58 | 58 |
+| `04` | 15:32:22 | 21 | 0 | 21 / 21 | 0 / 0 | 63 | 63 |
+| `05` | 15:32:35 | 21 | 12 | 21 / 9 | 0 / 0 | 63 | 63 |
+| `06` | 15:32:55 | 19 | 16 | 6 / 21 | 5 / 0 | 67 | 67 |
+| `07` | 15:33:13 | 21 | 0 | 21 / 21 | 21 / 0 | 84 | 84 |
+| `08` | 15:33:20 | 21 | 0 | 21 / 21 | 18 / 3 | 84 | 84 |
+| `09` | 15:33:27 | 21 | 0 | 21 / 21 | 0 / 21 | 84 | 84 |
+| `10` | 15:33:34 | 21 | 0 | 21 / 21 | 0 / 21 | 84 | 84 |
+| `11` | 15:33:41 | 21 | 0 | 21 / 21 | 0 / 21 | 84 | 84 |
+
+**The Visitor Counter equals the sum of every other box, in every frame.** No
+guest is created or lost on the way through. They only move from box to box. Up
+to frame 11 nobody had finished a ride, so this table cannot tell whether the
+counter is "guests inside now" or "guests admitted so far".
+
+The differences between frames give the direction of travel:
+
+- `01 → 02`: TVR1 Waiting drains into TVR1 Loaded (3 → 21). That is Load TV Room.
+- `04 → 05`: TVR1 Loaded drains into Back Waiting (21 − 9 = 12). That is Unload TV Room.
+- `05 → 06`: Front Waiting refills TVR1 Waiting after the room reloads.
+- `06 → 07`: Back Waiting drains into Elevator 1 Waiting (16 + 5 = 21), with no button involved.
+- `07 → 09`: Elevator 1 Waiting drains into Elevator 1 Loaded. That is Load Elevator.
+
+That gives one path, answering Q1 and Q8 in `game-mechanics.md`:
+
+```
+Front Waiting → TV Room Waiting → TV Room Loaded → Back Waiting → Elevator Waiting → Elevator Loaded
+```
+
+**Every box stops at 21**, including Front Waiting. This answers Q5 and Q10: 21
+is the capacity of a TV room and of an elevator alike.
+
+**Arrivals stop while Front Waiting reads 21.** From `04` to `05` the Visitor
+Counter holds at 63, and from `07` to `11` it holds at 84. Front Waiting reads 21
+throughout both stretches. When it drops to 19 in `06`, arrivals resume.
+
+**The arrival rate is roughly one guest per real second** whenever the front
+queue has room: 9 in 15 s (`01 → 02`), 20 in 18 s (`02 → 03`), and 17 in 18 s
+(`06 → 07`).
+
+**The score rises before anyone rides.** It read 0, 148 and 211 at `00`, `01`
+and `02`, when no elevator had yet been dispatched. The readings fit
+`5 × Visitor Counter + 1 × TV Room Loaded` exactly. That is two equations with
+two unknowns, so the fit is a lead, not a finding. See `procedure.md` §6.

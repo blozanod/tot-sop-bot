@@ -1,4 +1,4 @@
-"""Your strategy goes here.
+"""The operating procedure, played by the bot.
 
     python main.py
 
@@ -6,12 +6,14 @@ The bot opens the page and then waits. **You** load the game and pick the mode �
 it will not touch anything. The moment the RideControl panel appears on screen the
 game has begun, ``wait_for_panel()`` returns, and the loop below starts.
 
-Everything below the setup block is a skeleton. The classes deliberately contain
-no decisions: every property is one thing on screen, so every branch you write
-here maps to one instruction a person could follow.
+``Procedure.play`` is ``docs/procedure.md`` in code. Every block is labelled with
+the step it carries out (O1–O4, then 1–7), so the bot plays the document, and a
+change to one should change the other.
 """
 
 from __future__ import annotations
+
+import time
 
 from tot import DEFAULT_URL, Game, RuffleCrashed
 
@@ -56,38 +58,100 @@ URL = DEFAULT_URL
 # --------------------------------------------------------------------------
 
 
-def play(game: Game) -> None:
-    """One pass of your strategy. Called in a loop, once per frame.
+#: Step 7. How long an elevator's doors may stay open after loading before we
+#: close them ourselves. Automatic Doors appears to close them on its own (frame
+#: 09); this is long enough for that to start, so our press never lands on top of
+#: it and reopens them.
+DOOR_GRACE = 3.0
 
-    ``game`` has already been refreshed, so every property below describes the
-    same instant. Do not refresh in here.
+#: Step 1. After a dispatch, how long to wait for Track Locked before deciding
+#: the press never reached the game.
+TRACK_SETTLE = 2.0
+
+
+class Procedure:
+    """``docs/procedure.md``, step for step.
+
+    Called once per frame. ``game`` has already been refreshed, so every property
+    describes the same instant. Do not refresh in here.
+
+    A step here may press on several frames running, because a frame is a picture
+    of the past. The library stops that from being a problem: a button is not
+    pressed again until its colour has changed in response (see ``Game._click``).
+    The two timers below cover what that guard cannot, a press on a *different*
+    button that the last one should have ruled out.
     """
-    # Open the attraction, once. This is safe to write as a plain "if it is not
-    # open, open it" even though the loop runs 24 times a second: a button is not
-    # pressed again until the panel has actually changed in response, so the
-    # press below happens once and the rest are suppressed. Every action returns
-    # True if it pressed and False if it was suppressed, if you want to know.
-    if not game.control.attraction_is_active:
-        game.control.toggle_attraction()
-        return
 
-    # ------------------------------------------------------------------
-    # Strategy starts here. A rule is one observable and one click:
-    #
-    #     for room in game.tv_rooms.values():
-    #         if room.preshow_ready:            # Start Preshow has turned orange
-    #             room.start_preshow()
-    #         elif room.unload_ready:           # Unload has turned orange
-    #             room.unload()
-    #         elif room.can_load and room.waiting_is_full:
-    #             room.load()                   # a full 21 are queued
-    #
-    #     for lift in game.elevators.values():
-    #         if lift.can_dispatch and not game.track.is_locked:
-    #             lift.dispatch()
-    #         elif lift.can_load and not lift.waiting_is_zero:
-    #             lift.load()
-    # ------------------------------------------------------------------
+    def __init__(self) -> None:
+        self.dispatched_at: float | None = None
+        self.doors_open_since: dict[int, float] = {}
+
+    def play(self, game: Game) -> None:
+        now = time.monotonic()
+        control = game.control
+
+        # -- Opening --------------------------------------------------------
+        # O1: open first. Guests only arrive while it is open, and every TV room
+        # and elevator button is grey until it is.
+        if not control.attraction_is_active:
+            control.toggle_attraction()
+            return
+        # O2: Automatic Doors on. Steps 3 and 4 rely on it to work the TV room doors.
+        if not control.automatic_doors_on:
+            control.toggle_automatic_doors()
+        # O3, O4: every TV room and every elevator in service.
+        for unit in (*game.tv_rooms.values(), *game.elevators.values()):
+            if not unit.enabled:
+                unit.toggle_enabled()
+
+        # -- 1. Dispatch, one elevator at a time -----------------------------
+        # Two elevators can both be armed while the track is free. Once one is
+        # sent, the next frames may still show Track Ready, so hold off until
+        # the track has locked, or TRACK_SETTLE says the press was lost.
+        if self.dispatched_at is not None and (
+            game.track.is_locked or now - self.dispatched_at > TRACK_SETTLE
+        ):
+            self.dispatched_at = None
+        if self.dispatched_at is None and game.track.is_ready:
+            for lift in game.elevators.values():
+                if lift.can_dispatch and lift.doors_are_closed:
+                    if lift.dispatch():
+                        self.dispatched_at = now
+                    break
+
+        # -- 2, 3, 4. The TV rooms -------------------------------------------
+        for room in game.tv_rooms.values():
+            if room.preshow_ready:                                   # 2
+                room.start_preshow()
+            elif room.unload_ready:                                  # 3
+                room.unload()
+            elif (                                                   # 4
+                room.can_load
+                and room.entrance_is_closed
+                and room.exit_is_closed
+                and room.loaded_is_zero
+                and room.waiting_is_full
+            ):
+                room.load()
+
+        # -- 5, 6, 7. The elevators ------------------------------------------
+        for lift in game.elevators.values():
+            if (                                                     # 5
+                lift.doors_are_closed
+                and not lift.is_dispatched
+                and lift.loaded_is_zero
+                and lift.waiting_is_full
+            ):
+                lift.toggle_doors()
+            elif lift.doors_are_open and lift.can_load:
+                if lift.loaded_is_zero:                              # 6
+                    lift.load()
+                elif lift.loaded_is_full:                            # 7
+                    since = self.doors_open_since.setdefault(lift.index, now)
+                    if now - since >= DOOR_GRACE:
+                        lift.toggle_doors()
+                    continue
+            self.doors_open_since.pop(lift.index, None)
 
 
 def main() -> None:
@@ -114,9 +178,10 @@ def main() -> None:
             return
 
         print(f"Panel found ({game.layout.region.w}x{game.layout.region.h} crop). Playing.")
+        procedure = Procedure()
         try:
             while game.refresh():
-                play(game)
+                procedure.play(game)
         except RuffleCrashed as exc:
             print(f"\n{exc}\nReload the page and run again.")
         except KeyboardInterrupt:

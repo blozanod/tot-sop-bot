@@ -40,7 +40,9 @@ while game.refresh():                       # one screenshot per tick
             lift.dispatch()
 ```
 
-Write your strategy in [`main.py`](main.py); it lists the full readable surface.
+The strategy in [`main.py`](main.py) is the written procedure,
+[`docs/procedure.md`](docs/procedure.md), carried out step for step. It also
+lists the full readable surface.
 
 ## How it works
 
@@ -158,7 +160,7 @@ there, and the bot waits instead of acting on a misread.
 python -m tools.verify_layout          # annotate the calibration frames
 python -m tools.verify_layout --live   # annotate a frame from the running game
 python -m tools.benchmark              # what perception costs on your machine
-python -m pytest                       # 56 assertions against the screenshots
+python -m pytest                       # the screenshots, and the procedure played against them
 ```
 
 The test suite runs the whole stack against PNGs with no browser. That is what
@@ -173,6 +175,7 @@ python -m tools.probe_page
 
 ## Docs
 
+- [`docs/procedure.md`](docs/procedure.md) — **the operating procedure**: what to press, when, and how sure we are of each step
 - [`docs/findings.md`](docs/findings.md) — the measured palette, geometry and state semantics
 - [`docs/design-decisions.md`](docs/design-decisions.md) — the decisions and why, including the ones since reversed
 - [`docs/game-mechanics.md`](docs/game-mechanics.md) — open questions only you can answer
