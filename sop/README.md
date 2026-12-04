@@ -4,7 +4,7 @@
 | --- | --- |
 | [`ToT-SOP.pdf`](ToT-SOP.pdf) | **The SOP**, as submitted. |
 | [`ToT-SOP.docx`](ToT-SOP.docx) | The same document, editable in Word. Fill in the team names on page 1. |
-| [`figures/`](figures) | The flowchart and the annotated panel, as PNGs. |
+| [`figures/`](figures) | The flowchart and the annotated panel (Figure 1, regenerate with `python -m sop.build.make_panel_overview`), as PNGs. |
 | [`rules.py`](rules.py) | The SOP's steps as code, line for line. The answer key and the live test both come from here. |
 | [`run_sop.py`](run_sop.py) | Plays the real game **by the SOP alone**, one press at a time, at a human pace. |
 | [`verification/`](verification) | How the SOP was checked, and the results. See [`verification/RESULTS.md`](verification/RESULTS.md). |
