@@ -12,14 +12,14 @@
           padding: 7px 18px; border-radius: 999px; }
   .startup { border: 2.5px solid #1f4e79; border-radius: 12px; background: #eef4fa; padding: 10px 16px 11px; width: 862px; margin-top: 16px; }
   .startup h2 { font-size: 15px; letter-spacing: 1px; color: #1f4e79; margin-bottom: 6px; }
-  .startup ol { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 22px; font-size: 14.5px; line-height: 1.35; }
+  .startup ol { list-style: none; display: grid; grid-template-columns: 1fr; gap: 3px; font-size: 14.5px; line-height: 1.35; }
   .startup li b.s { display: inline-block; min-width: 26px; color: #1f4e79; }
 
-  .scan { margin-top: 30px; width: 420px; text-align: center; background: #161616; color: #fff; border-radius: 12px; padding: 10px 14px; }
+  .scan { margin-top: 26px; width: 420px; text-align: center; background: #161616; color: #fff; border-radius: 12px; padding: 10px 14px; }
   .scan b { font-size: 16px; letter-spacing: 0.5px; display: block; }
   .scan span { font-size: 13.5px; color: #ddd; }
 
-  .row { display: flex; align-items: center; margin-top: 32px; }
+  .row { display: flex; align-items: center; margin-top: 28px; }
   .q { width: 420px; border: 2.5px solid #161616; border-radius: 12px; background: #fff; padding: 9px 14px 10px; position: relative; }
   .q .id { position: absolute; left: -15px; top: -14px; background: #161616; color: #fff; font-weight: 800; font-size: 13px;
            border-radius: 7px; padding: 3px 7px; }
@@ -60,14 +60,20 @@
 <div class="startup" id="startup">
   <h2>START-UP — ONCE (steps S1–S4)</h2>
   <ol>
-    <li><b class="s">S1</b><span class="mc g">Automatic Doors</span> must be green. Leave all six toggles as found.</li>
+    <li><b class="s">S1</b>Press <span class="mc dw">Attraction Closed</span>. Press nothing else until it reads <span class="mc w">Attraction Active</span>.</li>
+    <li><b class="s">S2</b>Now <span class="mc g">Automatic Doors</span> must be green (if grey, press it once). Leave the other five toggles as found.</li>
     <li><b class="s">S3</b>Press <span class="mc gr">TVR1 Disabled</span> and <span class="mc gr">Elevator 1 Disabled</span>. Both turn green.</li>
-    <li><b class="s">S2</b>Press <span class="mc dw">Attraction Closed</span>. Wait for it to read <span class="mc w">Attraction Active</span>.</li>
-    <li><b class="s">S4</b>Leave TV Room 2, Elevator 2 and Elevator 3 off. They come on later, at <b>L4</b> and <b>L6</b>.</li>
+    <li><b class="s">S4</b>Leave TV Room 2, Elevator 2 and Elevator 3 off. They come on straight after the first loads at <b>L6</b> and <b>L4</b>.</li>
   </ol>
 </div>
 
-<div class="scan" id="scan"><b>SCAN THE PANEL — START AT L1</b><span>Answer each question in turn. YES: press once, then go on to the next.</span></div>
+<div class="scan" id="scan"><b>SCAN THE PANEL — START AT L0</b><span>Answer each question in turn. YES: press once, then go on to the next.</span></div>
+
+<div class="row"><div class="q" id="q0"><span class="id">L0</span><div class="look">LOOK AT · EACH UNIT'S ENABLED/DISABLED SWITCH</div>
+  <div class="t">Does a unit that <b>should be in service</b> read <span class="mc gr">Disabled</span>? (TV Room 1 and Elevator 1 always; the others once switched on at L4 / L6.)</div></div>
+  <div class="gap"></div>
+  <div class="a" id="a0"><div class="chip gr">…<br>Disabled</div>
+  <div class="note">Switches it on (green). <b>Never</b> press a green Enabled switch.</div></div></div>
 
 <div class="row"><div class="q" id="q1"><span class="id">L1</span><div class="look">LOOK AT · DISPATCH + TRACK</div>
   <div class="t">Is any <span class="mc bg">Dispatch Elevator</span> <b>bright green</b>, and does Track read <span class="mc g">Track Ready</span>?</div></div>
@@ -97,7 +103,7 @@
   <div class="t">Does any elevator read <span class="mc w">Doors Closed</span> (white), with its <b>Loaded below 21</b>?</div></div>
   <div class="gap"></div>
   <div class="a" id="a5"><div class="chip w">Doors<br>Closed</div>
-  <div class="note">Opens the doors. <b>Never</b> when Loaded = 21: that elevator is full or on its ride.</div></div></div>
+  <div class="note">Opens the doors; boards nobody, so any Waiting count is fine. <b>Never</b> when Loaded = 21.</div></div></div>
 
 <div class="row"><div class="q" id="q6"><span class="id">L6</span><div class="look">LOOK AT · LOAD TV ROOM + WAITING + LOADED</div>
   <div class="t">Is any <span class="mc w">Load TV Room</span> white, with that room's <b>Waiting = 21</b> and <b>Loaded = 0</b>?</div></div>
@@ -105,7 +111,7 @@
   <div class="a" id="a6"><div class="chip w">Load<br>TV Room</div>
   <div class="note"><b>First time</b> on TV Room 1: also enable TV Room 2.<br>Loaded not 0 = room still busy: wait.</div></div></div>
 
-<div class="wait" id="wait"><b>Back to L1.</b> Nothing to press? Keep watching the panel.<br>Repeat until the simulator ends the operating day.</div>
+<div class="wait" id="wait"><b>Back to L0.</b> Nothing to press? Keep watching the panel.<br>Repeat until the simulator ends the operating day.</div>
 
 <div class="bottom">
   <div class="box never"><h3>NEVER PRESS</h3>
@@ -139,8 +145,8 @@ function label(text, x, y) { const d = document.createElement('div'); d.classNam
 const st = R('start'), su = R('startup'), sc = R('scan');
 path(`M${st.cx},${st.b} L${st.cx},${su.t - 1}`);
 path(`M${sc.cx},${su.b} L${sc.cx},${sc.t - 1}`);
-path(`M${sc.cx},${sc.b} L${sc.cx},${R('q1').t - 1}`);
-for (let i = 1; i <= 6; i++) {
+path(`M${sc.cx},${sc.b} L${sc.cx},${R('q0').t - 1}`);
+for (let i = 0; i <= 6; i++) {
   const q = R('q' + i), a = R('a' + i), next = i < 6 ? R('q' + (i + 1)) : R('wait');
   const chip = document.querySelector('#a' + i + ' .chip').getBoundingClientRect();
   const cl = chip.left - page.getBoundingClientRect().left;
@@ -154,7 +160,7 @@ for (let i = 1; i <= 6; i++) {
 const w = R('wait');
 const railX = 28;
 path(`M${w.l},${w.cy} L${railX},${w.cy} L${railX},${sc.cy} L${sc.l - 1},${sc.cy}`);
-const L = document.createElement('div'); L.className='lbl'; L.textContent='LOOP BACK TO L1';
+const L = document.createElement('div'); L.className='lbl'; L.textContent='LOOP BACK TO L0';
 L.style.writingMode='vertical-rl'; L.style.transform='rotate(180deg)'; L.style.left=(railX-9)+'px';
 L.style.top=((w.cy + sc.cy)/2 - 60)+'px'; page.appendChild(L);
 </script>

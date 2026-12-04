@@ -87,7 +87,8 @@
  },
  "T04": {
   "answer": [
-   "TVR1-LOAD"
+   "TVR1-LOAD",
+   "TVR2-SWITCH"
   ],
   "traps": [
    "first TV room load; TV Room 2 comes after the press"
@@ -112,7 +113,8 @@
  },
  "T07": {
   "answer": [
-   "E1-LOAD"
+   "E1-LOAD",
+   "E2-SWITCH"
   ],
   "traps": [
    "unload interlock (TV Room 2 is unloading)",

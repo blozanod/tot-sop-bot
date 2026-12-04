@@ -118,6 +118,9 @@ def main() -> None:
         "* If the SOP says to press nothing at this moment, answer `WAIT`.",
         "* The start-up checklist line says what you have already done earlier today.",
         "* Each situation is separate; nothing carries over from one to the next.",
+        "* Include presses the SOP says to make straight after another press (for example a",
+        "  checklist step). Do not include presses that would only become due once the panel",
+        "  changes in response to your presses.",
         "",
         CODE_SHEET,
     ]

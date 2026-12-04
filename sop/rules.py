@@ -94,9 +94,9 @@ class Action:
         return LABELS[self.key]
 
 
-#: The order of the operating loop (SOP steps L1-L6). When several cues are live
+#: The order of the operating loop (SOP steps L0-L6). When several cues are live
 #: at once, the operator handles them top to bottom.
-PRIORITY = ("L1", "L2", "L3", "L4", "L5", "L6")
+PRIORITY = ("L0", "L1", "L2", "L3", "L4", "L5", "L6")
 
 
 def sop_actions(game, memory: Memory) -> list[Action]:
@@ -107,19 +107,20 @@ def sop_actions(game, memory: Memory) -> list[Action]:
     """
     c = game.control
 
-    # S2 / U2 — Attraction Closed: open it, and do nothing else until it reads
+    # S1 / U2 — Attraction Closed: open it, and do nothing else until it reads
     # Attraction Active.
     if c.attraction_is_closed:
-        return [Action("control.attraction", "S2")]
+        return [Action("control.attraction", "S1")]
 
     acts: list[Action] = []
 
-    # S1 / U4 — Automatic Doors must be green. The procedure never operates the
-    # TV-room Entrance and Exit doors itself.
+    # S2 / U4 — Automatic Doors must be green, checked once the attraction is
+    # Active (while it is closed every button is grey, this one included). The
+    # procedure never operates the TV-room Entrance and Exit doors itself.
     if not c.automatic_doors_on:
-        acts.append(Action("control.automatic_doors", "S1"))
+        acts.append(Action("control.automatic_doors", "S2"))
 
-    # S3 / S4 / U3 — every unit that should be in service is switched on.
+    # S3 / L0 — every unit that should be in service is switched on.
     units = {
         "tv_room1": game.tv_room1,
         "tv_room2": game.tv_room2,
@@ -129,7 +130,7 @@ def sop_actions(game, memory: Memory) -> list[Action]:
     }
     for name, wanted in memory.should_be_enabled().items():
         if wanted and not units[name].enabled:
-            acts.append(Action(f"{name}.enable", "S3" if name.endswith("1") else "S4"))
+            acts.append(Action(f"{name}.enable", "S3" if name.endswith("1") else "L0"))
 
     lifts = [game.elevator1, game.elevator2, game.elevator3]
     rooms = [game.tv_room1, game.tv_room2]
@@ -156,10 +157,13 @@ def sop_actions(game, memory: Memory) -> list[Action]:
                 acts.append(Action(f"{room.prefix}.unload", "L3"))
                 break
 
-    # L4 — Load Elevator is orange and that elevator's Waiting reads 21.
+    # L4 — Load Elevator is orange and that elevator's Waiting reads 21. The
+    # first press on Elevator 1 (2) is followed at once by switching on
+    # Elevator 2 (3): the start-up checklist.
     for lift in lifts:
         if lift.can_load and lift.waiting_is_full:
             acts.append(Action(f"{lift.prefix}.load", "L4"))
+            acts += _follow_on(game, memory, f"{lift.prefix}.load")
 
     # L5 — Doors Closed (white) and that elevator's Loaded is below 21.
     for lift in lifts:
@@ -170,8 +174,20 @@ def sop_actions(game, memory: Memory) -> list[Action]:
     for room in rooms:
         if room.can_load and room.waiting_is_full and room.loaded_is_zero:
             acts.append(Action(f"{room.prefix}.load", "L6"))
+            acts += _follow_on(game, memory, f"{room.prefix}.load")
 
     return acts
+
+
+#: The start-up checklist: the first press of this load switches on that unit.
+FOLLOW_ON = {"tv_room1.load": "tv_room2", "elevator1.load": "elevator2", "elevator2.load": "elevator3"}
+
+
+def _follow_on(game, memory: Memory, load_key: str) -> list[Action]:
+    unit = FOLLOW_ON.get(load_key)
+    if unit is None or memory.should_be_enabled()[unit] or getattr(game, unit).enabled:
+        return []
+    return [Action(f"{unit}.enable", load_key.split(".")[0].startswith("tv") and "L6" or "L4")]
 
 
 @dataclass

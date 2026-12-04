@@ -29,6 +29,7 @@ REASONS = {
     "D4": "Attraction Closed: reopen it before anything else",
     "D5": "Automatic Doors off: switch it back on (the bot never touches it)",
     "D6": "Elevator 2 uses the same door rule as Elevators 1 and 3 (Loaded below 21)",
+    "F": "not a difference: after a unit's first load the SOP switches the next unit on at once; main.py does it one frame (40 ms) later",
 }
 
 
@@ -64,6 +65,10 @@ def explain(key: str, extra: bool, g, sop: list[str], bot_keys: list[str]) -> st
         return "D4"
     if key == "control.automatic_doors" and not extra:
         return "D5"
+    if not extra and button == "enable":
+        firsts = {"tv_room2": "tv_room1.load", "elevator2": "elevator1.load", "elevator3": "elevator2.load"}
+        if firsts.get(unit) in sop:
+            return "F"
     if extra and unit.startswith("tv_room") and button == "load":
         if not getattr(g, unit).loaded_is_zero:
             return "D1"

@@ -1,0 +1,339 @@
+{
+ "S00": {
+  "answer": [
+   "ATTRACTION"
+  ],
+  "traps": [
+   "attraction first; nothing else while closed"
+  ]
+ },
+ "S01": {
+  "answer": [
+   "E1-SWITCH",
+   "TVR2-SWITCH"
+  ],
+  "traps": [
+   "S4 enable TV Room 2 now",
+   "Elevator 1 should already be on",
+   "Entrance Moving orange is not a cue"
+  ]
+ },
+ "S02": {
+  "answer": [
+   "E1-SWITCH",
+   "TVR2-SWITCH",
+   "TVR1-PRESHOW"
+  ],
+  "traps": [
+   "preshow",
+   "re-enable units that should be on"
+  ]
+ },
+ "S03": {
+  "answer": [
+   "E1-SWITCH",
+   "TVR2-SWITCH"
+  ],
+  "traps": [
+   "Load TV Room white + Waiting 21 but Loaded 21: do not load"
+  ]
+ },
+ "S04": {
+  "answer": [
+   "E1-SWITCH",
+   "TVR2-SWITCH",
+   "TVR1-UNLOAD"
+  ],
+  "traps": [
+   "unload"
+  ]
+ },
+ "S05": {
+  "answer": [
+   "E1-SWITCH",
+   "TVR2-SWITCH"
+  ],
+  "traps": [
+   "room still unloading (Loaded 9): do not load"
+  ]
+ },
+ "S06": {
+  "answer": [
+   "TVR2-SWITCH",
+   "TVR1-PRESHOW",
+   "E1-DOORS"
+  ],
+  "traps": [
+   "open elevator doors",
+   "preshow"
+  ]
+ },
+ "S07": {
+  "answer": [
+   "TVR2-SWITCH",
+   "TVR1-PRESHOW"
+  ],
+  "traps": [
+   "Doors Moving orange is not a cue"
+  ]
+ },
+ "S08": {
+  "answer": [
+   "TVR2-SWITCH",
+   "E2-SWITCH",
+   "TVR1-PRESHOW"
+  ],
+  "traps": [
+   "Loading Active: wait",
+   "S4 enable Elevator 2"
+  ]
+ },
+ "S09": {
+  "answer": [
+   "TVR2-SWITCH",
+   "E2-SWITCH",
+   "E1-DISPATCH",
+   "TVR1-PRESHOW"
+  ],
+  "traps": [
+   "dispatch on bright green even while doors still moving"
+  ]
+ },
+ "S10": {
+  "answer": [
+   "TVR2-SWITCH",
+   "E2-SWITCH",
+   "E1-DISPATCH",
+   "TVR1-PRESHOW"
+  ],
+  "traps": [
+   "dispatch"
+  ]
+ },
+ "S11": {
+  "answer": [
+   "TVR2-SWITCH",
+   "E2-SWITCH",
+   "TVR1-PRESHOW"
+  ],
+  "traps": [
+   "Track Locked: no dispatch; doors closed but Loaded 21: do not open"
+  ]
+ },
+ "T01": {
+  "answer": [
+   "ATTRACTION"
+  ],
+  "traps": [
+   "attraction"
+  ]
+ },
+ "T02": {
+  "answer": [
+   "TVR1-SWITCH",
+   "E1-SWITCH"
+  ],
+  "traps": [
+   "enable TV Room 1 and Elevator 1 only"
+  ]
+ },
+ "T03": {
+  "answer": [
+   "E1-DOORS"
+  ],
+  "traps": [
+   "open Elevator 1 doors",
+   "Waiting 14: no load"
+  ]
+ },
+ "T04": {
+  "answer": [
+   "TVR1-LOAD",
+   "TVR2-SWITCH"
+  ],
+  "traps": [
+   "first TV room load; TV Room 2 comes after the press"
+  ]
+ },
+ "T05": {
+  "answer": [
+   "TVR2-SWITCH"
+  ],
+  "traps": [
+   "S4 enable TV Room 2"
+  ]
+ },
+ "T06": {
+  "answer": [
+   "TVR1-PRESHOW",
+   "TVR2-LOAD"
+  ],
+  "traps": [
+   "two cues at once"
+  ]
+ },
+ "T07": {
+  "answer": [
+   "E1-LOAD",
+   "E2-SWITCH"
+  ],
+  "traps": [
+   "unload interlock (TV Room 2 is unloading)",
+   "TV Room 2 not empty: no load",
+   "elevator load"
+  ]
+ },
+ "T08": {
+  "answer": [
+   "TVR1-UNLOAD"
+  ],
+  "traps": [
+   "both rooms ready to unload: TV Room 1 first"
+  ]
+ },
+ "T09": {
+  "answer": [
+   "E1-DISPATCH"
+  ],
+  "traps": [
+   "two dispatches armed: Elevator 1 only"
+  ]
+ },
+ "T10": {
+  "answer": [
+   "WAIT"
+  ],
+  "traps": [
+   "Track Locked: wait even though Elevator 2 is armed",
+   "TV Room 1 Waiting 21 but Loaded 21"
+  ]
+ },
+ "T11": {
+  "answer": [
+   "E3-DISPATCH",
+   "E1-DOORS"
+  ],
+  "traps": [
+   "dispatch Elevator 3",
+   "open Elevator 1 doors",
+   "TV Room 1 still unloading: no load"
+  ]
+ },
+ "T12": {
+  "answer": [
+   "E2-DOORS"
+  ],
+  "traps": [
+   "open Elevator 2 doors",
+   "on-ride elevator: doors closed but Loaded 21"
+  ]
+ },
+ "T13": {
+  "answer": [
+   "WAIT"
+  ],
+  "traps": [
+   "Waiting 20 is not 21",
+   "both TV rooms busy: no load"
+  ]
+ },
+ "T14": {
+  "answer": [
+   "WAIT"
+  ],
+  "traps": [
+   "nothing to do (Load Elevator orange but Waiting 17)"
+  ]
+ },
+ "T15": {
+  "answer": [
+   "WAIT"
+  ],
+  "traps": [
+   "Load TV Room white + Waiting 21 while unloading: do not load"
+  ]
+ },
+ "T16": {
+  "answer": [
+   "TVR2-LOAD"
+  ],
+  "traps": [
+   "load TV Room 2 only"
+  ]
+ },
+ "T17": {
+  "answer": [
+   "E3-LOAD"
+  ],
+  "traps": [
+   "orange doors/entrance/exit are not cues",
+   "Elevator 3 load"
+  ]
+ },
+ "T18": {
+  "answer": [
+   "ATTRACTION"
+  ],
+  "traps": [
+   "Attraction Closed mid-day: reopen, nothing else"
+  ]
+ },
+ "T19": {
+  "answer": [
+   "AUTOMATIC-DOORS",
+   "TVR1-LOAD"
+  ],
+  "traps": [
+   "Automatic Doors off: turn it back on"
+  ]
+ },
+ "T20": {
+  "answer": [
+   "E2-SWITCH",
+   "TVR1-PRESHOW"
+  ],
+  "traps": [
+   "Elevator 2 disabled mid-day: re-enable",
+   "preshow"
+  ]
+ },
+ "T21": {
+  "answer": [
+   "E1-DISPATCH",
+   "TVR2-PRESHOW",
+   "E3-LOAD",
+   "E2-DOORS",
+   "TVR1-LOAD"
+  ],
+  "traps": [
+   "five cues at once, in priority order"
+  ]
+ },
+ "T22": {
+  "answer": [
+   "E2-LOAD",
+   "E3-SWITCH"
+  ],
+  "traps": [
+   "first Elevator 2 load; Elevator 3 comes after the press"
+  ]
+ },
+ "T23": {
+  "answer": [
+   "E1-DOORS"
+  ],
+  "traps": [
+   "unload interlock the other way (TV Room 1 is unloading)",
+   "open Elevator 1 doors"
+  ]
+ },
+ "T24": {
+  "answer": [
+   "TVR2-UNLOAD"
+  ],
+  "traps": [
+   "leave Daytime/BGM alone",
+   "unload TV Room 2"
+  ]
+ }
+}
