@@ -31,7 +31,7 @@ decisions, and 0 differences are unexplained:**
 | D1 | Load TV Room only when Loaded reads 0 | The game ignores the press while the room is busy (confirmed by the team). The bot re-pressed every second; a person can't. |
 | D2 | Neither TV room unloads while the other is unloading; TV Room 1 first | Both rooms cannot unload at once (confirmed). `main.py` only checks it for TV Room 2. |
 | D3 | One dispatch per Track Ready, lowest number first | The track locks after the first dispatch. |
-| D4 | Attraction first; nothing else until it reads Active | While it is closed every button is grey. |
+| D4 | Attraction first; nothing else until it reads Active | Until then the TV room and elevator buttons are grey and cannot be used. |
 | D5 | Automatic Doors switched back on if ever grey | `main.py` never touches it and depends on it being on. |
 | D6 | One door rule for all three elevators | `main.py`'s Elevator 2 rule differs slightly from 1 and 3. |
 | F | The next unit is switched on straight after its predecessor's first load | Not a real difference: `main.py` does it one frame (40 ms) later. |
@@ -53,18 +53,19 @@ mechanically, and section 1 ties it to the 7822 strategy.
 | 1 | first draft | 3 | 18 (set A) | 51 / 54 | 94% |
 | 2 | revised after round 1 | 3 new | 36 (A + held-out B) | 104 / 108 | 96% |
 | | *held-out set B only* | | 18 | 53 / 54 | 98% |
-| 3 | final issue | 3 new | 36 | *see below* | |
+| 3 | near-final text | 3 new | 36 | 103 / 108 | 95% |
 
 Per-reader answers are in [`results/`](results); per-round breakdowns in
-[`results/round1.md`](results/round1.md) and [`results/round2.md`](results/round2.md).
+[`results/round1.md`](results/round1.md), [`results/round2.md`](results/round2.md) and [`results/round3.md`](results/round3.md).
 
 ### What each round changed
 
 **After round 1.** The three misses, and the readers' notes, found real faults:
 
-* Start-up checked Automatic Doors *before* opening the attraction, when every
-  button is grey. One reader pressed it, which could switch it **off**. Attraction
-  is now S1.
+* One reader pressed Automatic Doors at the start of the day, believing it grey
+  (in the screenshot it is green). Had it been on, that press would have switched it
+  **off**. Start-up now opens the attraction first (S1), presses nothing else until
+  it reads Active, and only then checks Automatic Doors (S2).
 * Re-enabling a unit lived only in Unusual situations, so one reader applied it in
   some panels and not others. It is now step **L0** at the top of every scan.
 * "Only 0 and 21 matter" contradicted "Loaded below 21"; "grey = do not press"
@@ -87,8 +88,18 @@ bright green even while the doors still read Doors Moving"; U4 carries the
 | T07 | D | Loaded Elevator 1 for the first time but did not switch on Elevator 2 straight after. The round-2 checklist rewording targets this. |
 | S10, S11 | E | Answered S10 as if Elevator 1 were on its ride and S11 as if it were ready, which is the two images swapped. The rule was applied correctly to the wrong picture. Round 3's prompt asks readers to double-check the image name. |
 
+**After round 3.** Two readers scored 36/36. The third (H) read start-up step
+S3 as a one-time step and so left a disabled Elevator 1 alone in five related
+screenshots (S01–S05); everything else it got right. L0 now says TV Room 1 and
+Elevator 1 stay in service "always, all day, not only at start-up", and defines
+"has had its first load" as the ticked checklist box. The remaining round-3 notes
+were wording: "Dispatch sits near the top" instead of "comes early", the toggles
+row now mentions U12's undo, and 5.1 no longer claims every button is grey at
+start of day.
+
 Every situation was answered correctly by at least two of three readers in
-every round.
+every round. The final wording changes after round 3 have not been read by a
+new reader.
 
 ---
 

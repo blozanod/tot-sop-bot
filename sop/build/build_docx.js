@@ -174,7 +174,7 @@ body.push(table(BW, ['Button', 'What it does', 'Press it when', 'Step'], [
   { section: 'RIDECONTROL' },
   ['{dw:Attraction Closed}', 'Opens the attraction: {w:Attraction Active}. A second press closes it.', 'At start-up; again only if it reads Attraction Closed.', 'S1, U2'],
   ['{g:Automatic Doors}', 'Works the TV-room doors. **Must stay green.**', 'Only if it is grey while the attraction is Active.', 'S2, U4'],
-  [['{g:Track Ready}  {rd:Track Locked}', 'Daytime, Show Fullscreen, Ride SFX, TV Room Sound, BGM'], ['Track: an indicator, read at L1.', 'The five toggles: not used.'], '**Never.** Leave the toggles as found, whatever they read.', '—'],
+  [['{g:Track Ready}  {rd:Track Locked}', 'Daytime, Show Fullscreen, Ride SFX, TV Room Sound, BGM'], ['Track: an indicator, read at L1.', 'The five toggles: not used.'], '**Never**, except to undo your own mistaken press (U12). Leave the toggles as found, whatever they read.', '—'],
 ]));
 
 // 4. Flowchart
@@ -185,7 +185,7 @@ body.push(...figure('flowchart.png', 560, 'Figure 2. The whole procedure on one 
 body.push(H1('5. Step-by-step procedure', true));
 body.push(H2('5.1 Before you start'));
 body.push(bullet('The simulator is loaded and the **whole** RideControl panel is on screen.'));
-body.push(bullet('Every button is grey and Attraction reads {dw:Attraction Closed}. This is normal at the start of the day.'));
+body.push(bullet('Attraction reads {dw:Attraction Closed} and the TV room and elevator buttons are grey. This is normal at the start of the day.'));
 body.push(bullet('Have the start-up checklist in 5.2 to hand, to tick during the day.'));
 body.push(H2('5.2 Start-up (once, at the start of the day)'));
 body.push(table([700, 2300, 4380, 2700], ['Step', 'Look at', 'Do', 'You should then see'], [
@@ -203,7 +203,7 @@ body.push(P('Once a box is ticked, the unit it names after "press" should be in 
 
 body.push(H2('5.3 Operating loop (repeat for the rest of the day)'));
 body.push(P('Scan the panel in the order L0 to L6. At each step, check **every unit** the step names. If the cue is there, press the button **once**, then go on to the next step. After L6, go back to L0. If nothing is ready, keep watching the panel.'));
-body.push(bullet('**Order.** Make **every** press that is due in one scan, in step order L0 to L6. Within a step, take the units in number order. Dispatch (L1) comes early because all three elevators share one track.'));
+body.push(bullet('**Order.** Make **every** press that is due in one scan, in step order L0 to L6. Within a step, take the units in number order. Dispatch (L1) sits near the top because all three elevators share one track.'));
 body.push(bullet('**Busy units.** A unit showing green (Loading Active, Preshow Active, Unload Active) is busy. Leave it until it shows a cue.'));
 body.push(bullet('**New cues.** If a press creates a new cue, for example a unit you have just switched on, you will meet it at its step or on the next scan. A checklist press is the exception: make it **straight after** the first load it follows.'));
 
@@ -297,7 +297,7 @@ body.push(table([700, 4300, 5080], ['', 'Reference controller', 'This procedure,
   ['**D1**', 'Presses Load TV Room whenever Waiting reads 21, including during the preshow and while unloading.', 'Press only when Loaded also reads 0. The simulator ignores the press while the room is busy (confirmed by the engineering team).'],
   ['**D2**', 'TV Room 2 waits for TV Room 1 to finish unloading; TV Room 1 does not wait for TV Room 2.', 'Neither room unloads while the other reads Unload Active; TV Room 1 first. Both rooms cannot unload at once (confirmed).'],
   ['**D3**', 'Can press two Dispatch buttons in the same instant.', 'One elevator per Track Ready, lowest number first. The track locks after the first dispatch.'],
-  ['**D4**', 'Presses Attraction and the Enabled switches together at start-up.', 'Attraction first; everything else once it reads Active. While it is closed every button is grey, Automatic Doors included.'],
+  ['**D4**', 'Presses Attraction and the Enabled switches together at start-up.', 'Attraction first; everything else once it reads Active. Until then the TV room and elevator buttons are grey and cannot be used.'],
   ['**D5**', 'Never touches Automatic Doors; depends on it being on.', 'Checked at start-up (S2); restored if it is ever off (U4).'],
   ['**D6**', 'Elevator 2 opens its doors on a slightly different reading from Elevators 1 and 3.', 'One door rule for all three elevators: Doors Closed and Loaded below 21.'],
 ]));

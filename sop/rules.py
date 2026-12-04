@@ -115,8 +115,8 @@ def sop_actions(game, memory: Memory) -> list[Action]:
     acts: list[Action] = []
 
     # S2 / U4 — Automatic Doors must be green, checked once the attraction is
-    # Active (while it is closed every button is grey, this one included). The
-    # procedure never operates the TV-room Entrance and Exit doors itself.
+    # Active. The procedure never operates the TV-room Entrance and Exit doors
+    # itself, so it depends on this toggle being on.
     if not c.automatic_doors_on:
         acts.append(Action("control.automatic_doors", "S2"))
 
