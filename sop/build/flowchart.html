@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, "DejaVu Sans", sans-serif; background: #fff; color: #161616; width: 1000px; }
+  #page { position: relative; padding: 22px 28px 24px 70px; }
+  svg#wires { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  h1 { font-size: 27px; font-weight: 800; letter-spacing: -0.3px; }
+  .sub { font-size: 14.5px; color: #444; margin: 3px 0 16px; }
+
+  .pill { display: inline-block; background: #161616; color: #fff; font-weight: 800; font-size: 14px; letter-spacing: 1px;
+          padding: 7px 18px; border-radius: 999px; }
+  .startup { border: 2.5px solid #1f4e79; border-radius: 12px; background: #eef4fa; padding: 10px 16px 11px; width: 862px; margin-top: 16px; }
+  .startup h2 { font-size: 15px; letter-spacing: 1px; color: #1f4e79; margin-bottom: 6px; }
+  .startup ol { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 22px; font-size: 14.5px; line-height: 1.35; }
+  .startup li b.s { display: inline-block; min-width: 26px; color: #1f4e79; }
+
+  .scan { margin-top: 30px; width: 420px; text-align: center; background: #161616; color: #fff; border-radius: 12px; padding: 10px 14px; }
+  .scan b { font-size: 16px; letter-spacing: 0.5px; display: block; }
+  .scan span { font-size: 13.5px; color: #ddd; }
+
+  .row { display: flex; align-items: center; margin-top: 32px; }
+  .q { width: 420px; border: 2.5px solid #161616; border-radius: 12px; background: #fff; padding: 9px 14px 10px; position: relative; }
+  .q .id { position: absolute; left: -15px; top: -14px; background: #161616; color: #fff; font-weight: 800; font-size: 13px;
+           border-radius: 7px; padding: 3px 7px; }
+  .q .look { font-size: 11.5px; font-weight: 800; letter-spacing: 1px; color: #666; }
+  .q .t { font-size: 15.5px; line-height: 1.38; margin-top: 1px; }
+  .gap { width: 76px; flex: none; }
+  .a { display: flex; align-items: center; gap: 12px; width: 366px; }
+  .a .press { font-size: 11.5px; font-weight: 800; letter-spacing: 1px; color: #666; writing-mode: vertical-rl; transform: rotate(180deg); }
+  .chip { flex: none; width: 124px; height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+          border: 2px solid #2b2b2b; border-radius: 6px; font-weight: 800; font-size: 15px; line-height: 1.12; text-align: center; color: #111;
+          box-shadow: inset 0 0 0 2px rgba(255,255,255,0.45); }
+  .note { font-size: 13.5px; line-height: 1.33; color: #222; }
+
+  .o { background: #ff9933; } .g { background: #66cc33; } .bg { background: #00ff00; } .bo { background: #ff9900; }
+  .w { background: #ffffff; } .gr { background: #999999; } .rd { background: #ff0000; color: #fff; } .dw { background: #cccccc; }
+  .mc { display: inline-block; border: 1.5px solid #2b2b2b; border-radius: 4px; padding: 0 5px; font-weight: 700; font-size: 13.5px; line-height: 1.35; }
+
+  .wait { margin-top: 32px; width: 420px; border: 2.5px dashed #161616; border-radius: 12px; padding: 9px 14px; text-align: center; font-size: 14.5px; line-height: 1.35; }
+
+  .bottom { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 14px; margin-top: 30px; width: 862px; }
+  .box { border-radius: 10px; padding: 10px 13px 11px; font-size: 13.5px; line-height: 1.38; }
+  .box h3 { font-size: 13px; letter-spacing: 1px; margin-bottom: 5px; }
+  .never { border: 2.5px solid #c62828; background: #fdecec; } .never h3 { color: #c62828; }
+  .orng { border: 2.5px solid #d9822b; background: #fff4e8; } .orng h3 { color: #a85c12; }
+  .help { border: 2.5px solid #555; background: #f3f3f3; }
+  .lbl { position: absolute; font-size: 12px; font-weight: 800; letter-spacing: 0.5px; background: #fff; padding: 0 3px; }
+</style></head>
+<body><div id="page">
+<svg id="wires"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#161616"/></marker>
+</defs></svg>
+
+<h1>Tower of Terror — Operating Flowchart</h1>
+<div class="sub">What to look at, and which button to press. Press each button <b>once</b>, then watch it change.</div>
+
+<span class="pill" id="start">START OF DAY</span>
+<div class="startup" id="startup">
+  <h2>START-UP — ONCE (steps S1–S4)</h2>
+  <ol>
+    <li><b class="s">S1</b><span class="mc g">Automatic Doors</span> must be green. Leave all six toggles as found.</li>
+    <li><b class="s">S3</b>Press <span class="mc gr">TVR1 Disabled</span> and <span class="mc gr">Elevator 1 Disabled</span>. Both turn green.</li>
+    <li><b class="s">S2</b>Press <span class="mc dw">Attraction Closed</span>. Wait for it to read <span class="mc w">Attraction Active</span>.</li>
+    <li><b class="s">S4</b>Leave TV Room 2, Elevator 2 and Elevator 3 off. They come on later, at <b>L4</b> and <b>L6</b>.</li>
+  </ol>
+</div>
+
+<div class="scan" id="scan"><b>SCAN THE PANEL — START AT L1</b><span>Answer each question in turn. YES: press once, then go on to the next.</span></div>
+
+<div class="row"><div class="q" id="q1"><span class="id">L1</span><div class="look">LOOK AT · DISPATCH + TRACK</div>
+  <div class="t">Is any <span class="mc bg">Dispatch Elevator</span> <b>bright green</b>, and does Track read <span class="mc g">Track Ready</span>?</div></div>
+  <div class="gap"></div>
+  <div class="a" id="a1"><div class="chip bg">Dispatch<br>Elevator</div>
+  <div class="note"><b>One elevator only</b>, lowest number first. Track turns <span class="mc rd">Track Locked</span>: wait for Track Ready before the next one.</div></div></div>
+
+<div class="row"><div class="q" id="q2"><span class="id">L2</span><div class="look">LOOK AT · START PRESHOW</div>
+  <div class="t">Is any <span class="mc o">Start Preshow</span> <b>orange</b>?</div></div>
+  <div class="gap"></div>
+  <div class="a" id="a2"><div class="chip o">Start<br>Preshow</div>
+  <div class="note">It turns green: <span class="mc g">Preshow Active</span>.</div></div></div>
+
+<div class="row"><div class="q" id="q3"><span class="id">L3</span><div class="look">LOOK AT · UNLOAD TV ROOM, BOTH ROOMS</div>
+  <div class="t">Is any <span class="mc o">Unload TV Room</span> <b>orange</b>, and the <b>other</b> room <b>not</b> showing <span class="mc g">Unload Active</span>?</div></div>
+  <div class="gap"></div>
+  <div class="a" id="a3"><div class="chip o">Unload<br>TV Room</div>
+  <div class="note">Only one room unloads at a time. Both orange: <b>TV Room 1 first</b>.</div></div></div>
+
+<div class="row"><div class="q" id="q4"><span class="id">L4</span><div class="look">LOOK AT · LOAD ELEVATOR + ITS WAITING</div>
+  <div class="t">Is any <span class="mc o">Load Elevator</span> <b>orange</b>, with that elevator's <b>Waiting = 21</b>?</div></div>
+  <div class="gap"></div>
+  <div class="a" id="a4"><div class="chip o">Load<br>Elevator</div>
+  <div class="note"><b>First time</b> on Elevator 1: also enable Elevator 2.<br><b>First time</b> on Elevator 2: also enable Elevator 3.</div></div></div>
+
+<div class="row"><div class="q" id="q5"><span class="id">L5</span><div class="look">LOOK AT · DOORS + ITS LOADED</div>
+  <div class="t">Does any elevator read <span class="mc w">Doors Closed</span> (white), with its <b>Loaded below 21</b>?</div></div>
+  <div class="gap"></div>
+  <div class="a" id="a5"><div class="chip w">Doors<br>Closed</div>
+  <div class="note">Opens the doors. <b>Never</b> when Loaded = 21: that elevator is full or on its ride.</div></div></div>
+
+<div class="row"><div class="q" id="q6"><span class="id">L6</span><div class="look">LOOK AT · LOAD TV ROOM + WAITING + LOADED</div>
+  <div class="t">Is any <span class="mc w">Load TV Room</span> white, with that room's <b>Waiting = 21</b> and <b>Loaded = 0</b>?</div></div>
+  <div class="gap"></div>
+  <div class="a" id="a6"><div class="chip w">Load<br>TV Room</div>
+  <div class="note"><b>First time</b> on TV Room 1: also enable TV Room 2.<br>Loaded not 0 = room still busy: wait.</div></div></div>
+
+<div class="wait" id="wait"><b>Back to L1.</b> Nothing to press? Keep watching the panel.<br>Repeat until the simulator ends the operating day.</div>
+
+<div class="bottom">
+  <div class="box never"><h3>NEVER PRESS</h3>
+    Entrance and Exit (both TV rooms) · Track · any <b>green</b> Enabled switch · Attraction once it reads Active ·
+    Daytime, Show Fullscreen, Ride SFX, TV Room Sound, BGM.</div>
+  <div class="box orng"><h3>ORANGE ON A DOOR = WAIT</h3>
+    <span class="mc o">Doors Moving</span> <span class="mc o">Entrance Moving</span> <span class="mc o">Exit Moving</span>
+    mean a door is moving. They are <b>not</b> cues.</div>
+  <div class="box help"><h3>SOMETHING LOOKS WRONG?</h3>
+    Attraction Closed, a unit switched off, Automatic Doors grey, a button that will not respond: see <b>Unusual situations, U1–U12</b>.</div>
+</div>
+</div>
+
+<script>
+const page = document.getElementById('page');
+const svg = document.getElementById('wires');
+svg.setAttribute('width', page.scrollWidth); svg.setAttribute('height', page.scrollHeight);
+const R = id => { const r = document.getElementById(id).getBoundingClientRect(), p = page.getBoundingClientRect();
+  return { l: r.left - p.left, r: r.right - p.left, t: r.top - p.top, b: r.bottom - p.top, cx: (r.left + r.right) / 2 - p.left, cy: (r.top + r.bottom) / 2 - p.top }; };
+const NS = 'http://www.w3.org/2000/svg';
+function path(d, arrow = true, dash = false) {
+  const e = document.createElementNS(NS, 'path');
+  e.setAttribute('d', d); e.setAttribute('fill', 'none'); e.setAttribute('stroke', '#161616'); e.setAttribute('stroke-width', '2.5');
+  if (dash) e.setAttribute('stroke-dasharray', '6 5');
+  if (arrow) e.setAttribute('marker-end', 'url(#ah)');
+  svg.appendChild(e);
+}
+function label(text, x, y) { const d = document.createElement('div'); d.className = 'lbl'; d.textContent = text;
+  d.style.left = x + 'px'; d.style.top = y + 'px'; page.appendChild(d); }
+
+const st = R('start'), su = R('startup'), sc = R('scan');
+path(`M${st.cx},${st.b} L${st.cx},${su.t - 1}`);
+path(`M${sc.cx},${su.b} L${sc.cx},${sc.t - 1}`);
+path(`M${sc.cx},${sc.b} L${sc.cx},${R('q1').t - 1}`);
+for (let i = 1; i <= 6; i++) {
+  const q = R('q' + i), a = R('a' + i), next = i < 6 ? R('q' + (i + 1)) : R('wait');
+  const chip = document.querySelector('#a' + i + ' .chip').getBoundingClientRect();
+  const cl = chip.left - page.getBoundingClientRect().left;
+  path(`M${q.r},${q.cy} L${cl - 2},${q.cy}`); label('YES', q.r + 18, q.cy - 21);
+  const midY = (q.b + next.t) / 2;
+  path(`M${q.cx},${q.b} L${q.cx},${next.t - 1}`); label('NO', q.cx + 8, q.b + 3);
+  const cx = (chip.left + chip.right) / 2 - page.getBoundingClientRect().left;
+  const cb = chip.bottom - page.getBoundingClientRect().top;
+  path(`M${cx},${cb} L${cx},${midY} L${q.cx + 2},${midY}`, true, true);
+}
+const w = R('wait');
+const railX = 28;
+path(`M${w.l},${w.cy} L${railX},${w.cy} L${railX},${sc.cy} L${sc.l - 1},${sc.cy}`);
+const L = document.createElement('div'); L.className='lbl'; L.textContent='LOOP BACK TO L1';
+L.style.writingMode='vertical-rl'; L.style.transform='rotate(180deg)'; L.style.left=(railX-9)+'px';
+L.style.top=((w.cy + sc.cy)/2 - 60)+'px'; page.appendChild(L);
+</script>
+</body></html>

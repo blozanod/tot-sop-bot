@@ -1,0 +1,168 @@
+{
+ "S00": {
+  "answer": [
+   "ATTRACTION"
+  ],
+  "traps": [
+   "attraction first; nothing else while closed"
+  ]
+ },
+ "S02": {
+  "answer": [
+   "E1-SWITCH",
+   "TVR2-SWITCH",
+   "TVR1-PRESHOW"
+  ],
+  "traps": [
+   "preshow",
+   "re-enable units that should be on"
+  ]
+ },
+ "S05": {
+  "answer": [
+   "E1-SWITCH",
+   "TVR2-SWITCH"
+  ],
+  "traps": [
+   "room still unloading (Loaded 9): do not load"
+  ]
+ },
+ "S06": {
+  "answer": [
+   "TVR2-SWITCH",
+   "TVR1-PRESHOW",
+   "E1-DOORS"
+  ],
+  "traps": [
+   "open elevator doors",
+   "preshow"
+  ]
+ },
+ "S09": {
+  "answer": [
+   "TVR2-SWITCH",
+   "E2-SWITCH",
+   "E1-DISPATCH",
+   "TVR1-PRESHOW"
+  ],
+  "traps": [
+   "dispatch on bright green even while doors still moving"
+  ]
+ },
+ "S11": {
+  "answer": [
+   "TVR2-SWITCH",
+   "E2-SWITCH",
+   "TVR1-PRESHOW"
+  ],
+  "traps": [
+   "Track Locked: no dispatch; doors closed but Loaded 21: do not open"
+  ]
+ },
+ "T01": {
+  "answer": [
+   "ATTRACTION"
+  ],
+  "traps": [
+   "attraction"
+  ]
+ },
+ "T02": {
+  "answer": [
+   "TVR1-SWITCH",
+   "E1-SWITCH"
+  ],
+  "traps": [
+   "enable TV Room 1 and Elevator 1 only"
+  ]
+ },
+ "T03": {
+  "answer": [
+   "E1-DOORS"
+  ],
+  "traps": [
+   "open Elevator 1 doors",
+   "Waiting 14: no load"
+  ]
+ },
+ "T04": {
+  "answer": [
+   "TVR1-LOAD"
+  ],
+  "traps": [
+   "first TV room load; TV Room 2 comes after the press"
+  ]
+ },
+ "T05": {
+  "answer": [
+   "TVR2-SWITCH"
+  ],
+  "traps": [
+   "S4 enable TV Room 2"
+  ]
+ },
+ "T06": {
+  "answer": [
+   "TVR1-PRESHOW",
+   "TVR2-LOAD"
+  ],
+  "traps": [
+   "two cues at once"
+  ]
+ },
+ "T07": {
+  "answer": [
+   "E1-LOAD"
+  ],
+  "traps": [
+   "unload interlock (TV Room 2 is unloading)",
+   "TV Room 2 not empty: no load",
+   "elevator load"
+  ]
+ },
+ "T08": {
+  "answer": [
+   "TVR1-UNLOAD"
+  ],
+  "traps": [
+   "both rooms ready to unload: TV Room 1 first"
+  ]
+ },
+ "T09": {
+  "answer": [
+   "E1-DISPATCH"
+  ],
+  "traps": [
+   "two dispatches armed: Elevator 1 only"
+  ]
+ },
+ "T10": {
+  "answer": [
+   "WAIT"
+  ],
+  "traps": [
+   "Track Locked: wait even though Elevator 2 is armed",
+   "TV Room 1 Waiting 21 but Loaded 21"
+  ]
+ },
+ "T11": {
+  "answer": [
+   "E3-DISPATCH",
+   "E1-DOORS"
+  ],
+  "traps": [
+   "dispatch Elevator 3",
+   "open Elevator 1 doors",
+   "TV Room 1 still unloading: no load"
+  ]
+ },
+ "T12": {
+  "answer": [
+   "E2-DOORS"
+  ],
+  "traps": [
+   "open Elevator 2 doors",
+   "on-ride elevator: doors closed but Loaded 21"
+  ]
+ }
+}
