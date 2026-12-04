@@ -19,7 +19,7 @@
   .scan b { font-size: 16px; letter-spacing: 0.5px; display: block; }
   .scan span { font-size: 13.5px; color: #ddd; }
 
-  .row { display: flex; align-items: center; margin-top: 28px; }
+  .row { display: flex; align-items: center; margin-top: 44px; }
   .q { width: 420px; border: 2.5px solid #161616; border-radius: 12px; background: #fff; padding: 9px 14px 10px; position: relative; }
   .q .id { position: absolute; left: -15px; top: -14px; background: #161616; color: #fff; font-weight: 800; font-size: 13px;
            border-radius: 7px; padding: 3px 7px; }
@@ -33,11 +33,11 @@
           box-shadow: inset 0 0 0 2px rgba(255,255,255,0.45); }
   .note { font-size: 13.5px; line-height: 1.33; color: #222; }
 
-  .o { background: #ff9933; } .g { background: #66cc33; } .bg { background: #00ff00; } .bo { background: #ff9900; }
-  .w { background: #ffffff; } .gr { background: #999999; } .rd { background: #ff0000; color: #fff; } .dw { background: #cccccc; }
+  .o { background: #fe9100; } .g { background: #10de15; } .bg { background: #10de15; } .bo { background: #fe9100; }
+  .w { background: #ffffff; } .gr { background: #a6a6a6; } .rd { background: #ee0000; color: #fff; } .dw { background: #a6a6a6; }
   .mc { display: inline-block; border: 1.5px solid #2b2b2b; border-radius: 4px; padding: 0 5px; font-weight: 700; font-size: 13.5px; line-height: 1.35; }
 
-  .wait { margin-top: 32px; width: 420px; border: 2.5px dashed #161616; border-radius: 12px; padding: 9px 14px; text-align: center; font-size: 14.5px; line-height: 1.35; }
+  .wait { margin-top: 44px; width: 420px; border: 2.5px dashed #161616; border-radius: 12px; padding: 9px 14px; text-align: center; font-size: 14.5px; line-height: 1.35; }
 
   .bottom { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 14px; margin-top: 30px; width: 862px; }
   .box { border-radius: 10px; padding: 10px 13px 11px; font-size: 13.5px; line-height: 1.38; }
@@ -53,8 +53,6 @@
     <path d="M0,0 L10,5 L0,10 z" fill="#161616"/></marker>
 </defs></svg>
 
-<h1>Tower of Terror — Operating Flowchart</h1>
-<div class="sub">What to look at, and which button to press. Press each button <b>once</b>, then watch it change.</div>
 
 <span class="pill" id="start">START OF DAY</span>
 <div class="startup" id="startup">
@@ -121,7 +119,7 @@
     <span class="mc o">Doors Moving</span> <span class="mc o">Entrance Moving</span> <span class="mc o">Exit Moving</span>
     mean a door is moving. They are <b>not</b> cues.</div>
   <div class="box help"><h3>SOMETHING LOOKS WRONG?</h3>
-    Attraction Closed, a unit switched off, Automatic Doors grey, a button that will not respond: see <b>Unusual situations, U1–U12</b>.</div>
+    Attraction Closed, a unit switched off, Automatic Doors grey, a button that will not respond: see <b>Unusual situations</b>.</div>
 </div>
 </div>
 
@@ -140,7 +138,7 @@ function path(d, arrow = true, dash = false) {
   svg.appendChild(e);
 }
 function label(text, x, y) { const d = document.createElement('div'); d.className = 'lbl'; d.textContent = text;
-  d.style.left = x + 'px'; d.style.top = y + 'px'; page.appendChild(d); }
+  d.style.left = x + 'px'; d.style.top = y + 'px'; page.appendChild(d); return d; }
 
 const st = R('start'), su = R('startup'), sc = R('scan');
 path(`M${st.cx},${st.b} L${st.cx},${su.t - 1}`);
@@ -151,8 +149,13 @@ for (let i = 0; i <= 6; i++) {
   const chip = document.querySelector('#a' + i + ' .chip').getBoundingClientRect();
   const cl = chip.left - page.getBoundingClientRect().left;
   path(`M${q.r},${q.cy} L${cl - 2},${q.cy}`); label('YES', q.r + 18, q.cy - 21);
-  const midY = (q.b + next.t) / 2;
-  path(`M${q.cx},${q.b} L${q.cx},${next.t - 1}`); label('NO', q.cx + 8, q.b + 3);
+  path(`M${q.cx},${q.b} L${q.cx},${next.t - 1}`);
+  // NO sits LEFT of the down-arrow, away from the dotted YES return path,
+  // which always joins from the right.
+  const no = label('NO', 0, q.b + 2);
+  no.style.left = (q.cx - no.getBoundingClientRect().width - 6) + 'px';
+  // the dotted return line joins below the NO label, never through it
+  const midY = q.b + 2 + no.getBoundingClientRect().height + 4;
   const cx = (chip.left + chip.right) / 2 - page.getBoundingClientRect().left;
   const cb = chip.bottom - page.getBoundingClientRect().top;
   path(`M${cx},${cb} L${cx},${midY} L${q.cx + 2},${midY}`, true, true);

@@ -27,10 +27,13 @@ const OUT = outIdx >= 0 ? args[outIdx + 1] : path.join(ROOT, 'ToT-SOP.docx');
 const FONT = 'Arial';
 const NAVY = '1F4E79';
 const W = 10080; // content width in DXA: Letter, 0.75" margins
+// The team's legibility palette: five plain colours. Bright green / bright orange
+// and the light grey of Attraction Closed are folded into green, orange and grey.
 const CHIP = {
-  o: ['FF9933', '111111'], g: ['66CC33', '111111'], bg: ['00FF00', '111111'], bo: ['FF9900', '111111'],
-  w: ['FFFFFF', '111111'], gr: ['999999', '111111'], dw: ['CCCCCC', '111111'], rd: ['FF0000', 'FFFFFF'],
+  o: ['FE9100', '111111'], g: ['10DE15', '111111'], bg: ['10DE15', '111111'], bo: ['FE9100', '111111'],
+  w: ['FFFFFF', '111111'], gr: ['A6A6A6', '111111'], dw: ['A6A6A6', '111111'], rd: ['EE0000', 'FFFFFF'],
 };
+const HEAD = 'A5C9EB'; // table headers: light blue with black text
 
 function runs(text, base = {}) {
   const out = [];
@@ -76,7 +79,7 @@ function table(widths, header, rows, o = {}) {
   const trs = [];
   if (header) {
     trs.push(new TableRow({ tableHeader: true, cantSplit: true, children: header.map((h, i) =>
-      cell(h, widths[i], { fill: o.headFill || NAVY, run: { bold: true, color: 'FFFFFF', size: 20 } })) }));
+      cell(h, widths[i], { fill: o.headFill || HEAD, run: { bold: true, color: '000000', size: 20 } })) }));
   }
   for (const r of rows) {
     if (r.section) {
@@ -210,7 +213,7 @@ body.push(bullet('**New cues.** If a press creates a new cue, for example a unit
 const SW = [1700, 8380];
 // a single-cell header row needs a span: patch it in table() via object span
 function stepTable(id, title, rows) {
-  const trs = [new TableRow({ cantSplit: true, children: [cell(`**${id}   ${title}**`, W, { span: 2, fill: NAVY, run: { color: 'FFFFFF', bold: true, size: 22 }, keep: true })] })];
+  const trs = [new TableRow({ cantSplit: true, children: [cell(`**${id}   ${title}**`, W, { span: 2, fill: HEAD, run: { color: '000000', bold: true, size: 22 }, keep: true })] })];
   rows.forEach(([k, v], i) => {
     const keep = i < rows.length - 1;
     trs.push(new TableRow({ cantSplit: true, children: [cell(`**${k}**`, SW[0], { fill: 'F2F2F2', run: { size: 20 }, keep }), cell(v, SW[1], { run: { size: 20 }, keep })] }));

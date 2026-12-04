@@ -3,13 +3,16 @@
 | File | What it is |
 | --- | --- |
 | [`ToT-SOP.pdf`](ToT-SOP.pdf) | **The SOP**, as submitted. |
-| [`ToT-SOP.docx`](ToT-SOP.docx) | The same document, editable in Word. Fill in the team names on page 1. |
+| [`ToT-SOP.docx`](ToT-SOP.docx) | The same document, editable in Word. **This is the master copy**: the team edits it by hand. |
 | [`figures/`](figures) | The flowchart and the annotated panel (Figure 1, regenerate with `python -m sop.build.make_panel_overview`), as PNGs. |
 | [`rules.py`](rules.py) | The SOP's steps as code, line for line. The answer key and the live test both come from here. |
 | [`run_sop.py`](run_sop.py) | Plays the real game **by the SOP alone**, one press at a time, at a human pace. |
 | [`verification/`](verification) | How the SOP was checked, and the results. See [`verification/RESULTS.md`](verification/RESULTS.md). |
 
 ## Rebuild the document
+
+> The Word file has since been edited by hand, so `build.sh` no longer reproduces it.
+> Use it to regenerate the figures (`node sop/build/render.js`), then paste them in.
 
 ```bash
 sop/build.sh
