@@ -2,39 +2,47 @@
 <html><head><meta charset="utf-8">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Inter, "DejaVu Sans", sans-serif; background: #fff; width: 1040px; padding: 14px 39px 10px; color: #1b1b1b; }
-  .wrap { position: relative; width: 962px; height: 331px; }
-  .wrap img { display: block; width: 962px; height: 331px; border-radius: 4px; }
-  .r { position: absolute; border: 3px solid #ffd400; border-radius: 6px; }
-  .n { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #ffd400; color: #111;
-       font: 800 15px/26px Inter, sans-serif; text-align: center; box-shadow: 0 0 0 2px #111; }
-  .key { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 26px; margin-top: 14px; font-size: 14.5px; line-height: 1.35; }
+  body { font-family: Inter, "DejaVu Sans", sans-serif; background: #fff; width: 1040px;
+         padding: 16px 44px 10px; color: #1b1b1b; }
+  .wrap { position: relative; width: 952px; height: 323px; }
+  .wrap img { display: block; width: 952px; height: 323px; border-radius: 4px; }
+  .r { position: absolute; border-width: 3px; border-radius: 6px; }
+  .n { position: absolute; width: 24px; height: 24px; border-radius: 50%; color: #111;
+        font: 800 14px/24px Inter, sans-serif; text-align: center; box-shadow: 0 0 0 2px #111; }
+  .key { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 26px; margin-top: 16px;
+          font-size: 14.5px; line-height: 1.35; }
   .key div { display: flex; gap: 9px; align-items: flex-start; }
-  .key b.k { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #ffd400; color: #111; font: 800 13px/22px Inter;
-             text-align: center; box-shadow: 0 0 0 1.5px #111; margin-top: 1px; }
+  .key b.k { flex: none; width: 22px; height: 22px; border-radius: 50%; color: #111;
+              font: 800 13px/22px Inter; text-align: center; box-shadow: 0 0 0 1.5px #111; margin-top: 1px; }
 </style></head>
 <body>
 <div class="wrap">
   <img src="panel.png">
-  <!-- regions, in image pixels -->
-  <div class="r" style="left:5px;top:4px;width:246px;height:166px"></div>   <div class="n" style="left:-6px;top:-8px">1</div>
-  <div class="r" style="left:262px;top:4px;width:244px;height:166px"></div> <div class="n" style="left:251px;top:-8px">1</div>
-  <div class="r" style="left:4px;top:186px;width:248px;height:140px"></div> <div class="n" style="left:-6px;top:175px">2</div>
-  <div class="r" style="left:258px;top:186px;width:248px;height:140px"></div><div class="n" style="left:247px;top:175px">2</div>
-  <div class="r" style="left:513px;top:186px;width:244px;height:140px"></div><div class="n" style="left:502px;top:175px">2</div>
-  <div class="r" style="left:4px;top:24px;width:56px;height:106px; border-style:dashed; border-color:#4fc3f7"></div>
-  <div class="n" style="left:46px;top:12px;background:#4fc3f7">3</div>
-  <div class="r" style="left:850px;top:44px;width:100px;height:112px"></div><div class="n" style="left:838px;top:30px">4</div>
-  <div class="r" style="left:543px;top:24px;width:262px;height:96px; border-color:#ff5c5c"></div>
-  <div class="n" style="left:530px;top:12px;background:#ff5c5c">5</div>
-  <div class="r" style="left:765px;top:196px;width:188px;height:126px; border-color:#bbbbbb"></div>
-  <div class="n" style="left:752px;top:184px;background:#bbbbbb">6</div>
+    <div class="r" style="left:1px;top:3px;width:241px;height:168px;border-color:#ffd400;border-style:solid"></div>
+  <div class="n" style="left:-11px;top:-9px;background:#ffd400">1</div>
+  <div class="r" style="left:263px;top:3px;width:233px;height:168px;border-color:#ffd400;border-style:solid"></div>
+  <div class="n" style="left:251px;top:-9px;background:#ffd400">1</div>
+  <div class="r" style="left:2px;top:185px;width:240px;height:136px;border-color:#ffd400;border-style:solid"></div>
+  <div class="n" style="left:-10px;top:173px;background:#ffd400">2</div>
+  <div class="r" style="left:257px;top:185px;width:239px;height:136px;border-color:#ffd400;border-style:solid"></div>
+  <div class="n" style="left:245px;top:173px;background:#ffd400">2</div>
+  <div class="r" style="left:516px;top:185px;width:232px;height:136px;border-color:#ffd400;border-style:solid"></div>
+  <div class="n" style="left:504px;top:173px;background:#ffd400">2</div>
+  <div class="r" style="left:8px;top:28px;width:48px;height:29px;border-color:#4fc3f7;border-style:dashed"></div>
+  <div class="n" style="left:44px;top:16px;background:#4fc3f7">3</div>
+  <div class="r" style="left:8px;top:81px;width:48px;height:29px;border-color:#4fc3f7;border-style:dashed"></div>
+  <div class="r" style="left:842px;top:36px;width:101px;height:125px;border-color:#ffd400;border-style:solid"></div>
+  <div class="n" style="left:830px;top:24px;background:#ffd400">4</div>
+  <div class="r" style="left:539px;top:21px;width:260px;height:99px;border-color:#ff5c5c;border-style:solid"></div>
+  <div class="n" style="left:527px;top:9px;background:#ff5c5c">5</div>
+  <div class="r" style="left:757px;top:191px;width:189px;height:131px;border-color:#bbbbbb;border-style:solid"></div>
+  <div class="n" style="left:745px;top:179px;background:#bbbbbb">6</div>
 </div>
 <div class="key">
-  <div><b class="k">1</b><span><b>TV Room 1 and TV Room 2.</b> Six buttons each: Load, Unload, Entrance, Exit, the TVR Enabled/Disabled switch, and Start Preshow.</span></div>
+  <div><b class="k" style="background:#ffd400">1</b><span><b>TV Room 1 and TV Room 2.</b> Six buttons each: Load, Unload, Entrance, Exit, the TVR Enabled/Disabled switch, and Start Preshow.</span></div>
   <div><b class="k" style="background:#4fc3f7">3</b><span><b>Waiting and Loaded counters</b>, beside every TV room and elevator. Guests queued for the unit, and guests inside it. Only <b>0</b> and <b>21</b> matter.</span></div>
-  <div><b class="k">2</b><span><b>Elevator 1, 2 and 3.</b> Four buttons each: the Elevator Enabled/Disabled switch, Doors, Load Elevator, Dispatch Elevator.</span></div>
-  <div><b class="k">4</b><span><b>Attraction</b> (opens the ride) and <b>Track</b> (Track Ready / Track Locked, an indicator).</span></div>
+  <div><b class="k" style="background:#ffd400">2</b><span><b>Elevator 1, 2 and 3.</b> Four buttons each: the Elevator Enabled/Disabled switch, Doors, Load Elevator, Dispatch Elevator.</span></div>
+  <div><b class="k" style="background:#ffd400">4</b><span><b>Attraction</b> (opens the ride) and <b>Track</b> (Track Ready / Track Locked, an indicator).</span></div>
   <div><b class="k" style="background:#ff5c5c">5</b><span><b>Six RideControl toggles. Leave them as found.</b> Automatic Doors must stay green.</span></div>
   <div><b class="k" style="background:#bbbbbb">6</b><span><b>Front Waiting, Back Waiting, Visitor Counter.</b> Information only; no step uses them.</span></div>
 </div>

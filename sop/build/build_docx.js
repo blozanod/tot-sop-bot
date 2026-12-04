@@ -139,7 +139,7 @@ body.push(P('**Unit**: one TV room or one elevator (five in all). **In service**
 
 // 2. Panel
 body.push(H1('2. Reading the panel', true));
-body.push(...figure('panel_overview.png', 560, 'Figure 1. The RideControl panel. In this frame Elevator 1\'s Dispatch Elevator is bright green (L1) and TV Room 1\'s Start Preshow is orange (L2).'));
+body.push(...figure('panel_overview.png', 560, 'Figure 1. The RideControl panel at the start of the day, before step S1: Attraction Closed, and every TV room and elevator Disabled.'));
 body.push(H2('2.1 What the colours mean'));
 body.push(table([1500, 3880, 2100, 2600], ['Colour', 'On an action button', 'On Doors, Entrance, Exit', 'On a switch (Enabled/Disabled, Automatic Doors)'], [
   [{ text: 'Grey', fill: '999999', run: { bold: true } }, 'Not available. Do not press.', 'Not available.', 'Off. Switch on only at S2, S3 or L0.'],
