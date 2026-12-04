@@ -124,24 +124,22 @@ body.push(table([2600, 7480], null, [
 body.push(gap(4));
 
 body.push(H1('1. Purpose and scope'));
-body.push(P('This procedure tells the RideControl operator **what to look at and which button to press** at every point of the operating day, so that the attraction carries as many guests as the panel allows. It covers start-up, normal operation, the end of the day and unusual situations. It assumes standard attraction training and no knowledge of the ride control system. Follow the steps as written.'));
+body.push(P('This procedure tells the RideControl operator **what to look at and which button to press** at every point of the operating day, so that the attraction carries as many guests as the panel allows. It covers start-up, normal operation, the end of the day and unusual situations. It assumes standard attraction training and no knowledge of the ride control system.'));
 body.push(H2('1.1 The procedure in brief'));
-body.push(P('Open the attraction with **one TV room and one elevator**, then bring the other three units into service one at a time as the day builds (steps S1–S4). From then on, repeat **one scan of the panel** (steps L0–L6): keep every unit that should be in service switched on, send any elevator that is ready, start any preshow that is ready, unload any TV room that is ready, and fill elevators and TV rooms **only when a full load of 21 guests is waiting**. The flowchart in Section 4 is the whole procedure on one page.'));
+body.push(P('Open the attraction with **one TV room and one elevator**, then bring the other three units into service one at a time as the day builds (steps S1–S4). From then on, repeat **one scan of the panel** (steps L0–L6): keep every unit that should be in service switched on, send any elevator that is ready, start any preshow that is ready, unload any TV room that is ready, and load guests into elevators and TV rooms **only when a full load of 21 is waiting** (opening an elevator\'s doors does not load anyone). The flowchart in Section 4 is the whole procedure on one page.'));
 body.push(H2('1.2 Three rules that apply at all times'));
 body.push(table([500, 9580], null, [
-  [{ text: '**1**', align: AlignmentType.CENTER, fill: 'DCE6F1' }, '**Press once, then watch.** A button changes within a moment of being pressed. If it does not, see U1. Attraction, the Enabled/Disabled switches and Doors are switches: **a second press undoes the first.**'],
+  [{ text: '**1**', align: AlignmentType.CENTER, fill: 'DCE6F1' }, '**Press once, then watch.** A button changes within a moment of being pressed. If it does not, see U1. Attraction, Automatic Doors, the Enabled/Disabled switches and Doors are switches: **a second press undoes the first.**'],
   [{ text: '**2**', align: AlignmentType.CENTER, fill: 'DCE6F1' }, '**Watch for 0 and 21.** Every counter check in this procedure is one of three: **reads 21**, **reads 0**, or **below 21**. No other number calls for a press.'],
   [{ text: '**3**', align: AlignmentType.CENTER, fill: 'DCE6F1' }, '**Orange means act, except on a door.** On an action button, {o:orange} means "ready: press me". On Doors, Entrance and Exit it means "moving: wait".'],
 ]));
 body.push(gap(4));
 body.push(H2('1.3 Terms'));
-body.push(bullet('**Unit**: one TV room or one elevator. There are five.'));
-body.push(bullet('**In service**: the unit\'s Enabled/Disabled switch is green and reads Enabled.'));
-body.push(bullet('**Cue**: the button colour, plus counter reading where stated, that tells you to press.'));
+body.push(P('**Unit**: one TV room or one elevator (five in all). **In service**: the unit\'s Enabled/Disabled switch is green. **Cue**: the button colour, plus a counter reading where stated, that tells you to press.'));
 
 // 2. Panel
 body.push(H1('2. Reading the panel', true));
-body.push(...figure('panel_overview.png', 580, 'Figure 1. The RideControl panel. Elevator 1 is ready to dispatch; TV Room 1 is ready for its preshow.'));
+body.push(...figure('panel_overview.png', 560, 'Figure 1. The RideControl panel. In this frame Elevator 1\'s Dispatch Elevator is bright green (L1) and TV Room 1\'s Start Preshow is orange (L2).'));
 body.push(H2('2.1 What the colours mean'));
 body.push(table([1500, 3880, 2100, 2600], ['Colour', 'On an action button', 'On Doors, Entrance, Exit', 'On a switch (Enabled/Disabled, Automatic Doors)'], [
   [{ text: 'Grey', fill: '999999', run: { bold: true } }, 'Not available. Do not press.', 'Not available.', 'Off. Switch on only at S2, S3 or L0.'],
@@ -155,7 +153,7 @@ body.push(table([1500, 3880, 2100, 2600], ['Colour', 'On an action button', 'On 
 ]));
 body.push(gap(4));
 body.push(H2('2.2 The counters'));
-body.push(P('Each TV room and each elevator has two counters. **Waiting** is the number of guests queued for that unit. **Loaded** is the number inside it. A full load is **21** in a TV room and in an elevator. The procedure only ever asks whether a counter **reads 21**, **reads 0**, or is **below 21**. Front Waiting, Back Waiting and Visitor Counter are for information; no step uses them.'));
+body.push(P('Each TV room and each elevator has two counters. **Waiting** is the number of guests queued for that unit. **Loaded** is the number inside it. A full load is **21** in a TV room and in an elevator. The procedure only asks whether a counter **reads 21**, **reads 0**, or is **below 21**. Front Waiting, Back Waiting and Visitor Counter are information only.'));
 
 // 3. Buttons
 body.push(H1('3. Buttons and what they do', true));
@@ -167,16 +165,16 @@ body.push(table(BW, ['Button', 'What it does', 'Press it when', 'Step'], [
   ['{w:Load TV Room}', 'Lets the waiting guests in. Green while they enter.', 'White, Waiting reads **21** and Loaded reads **0**.', 'L6'],
   ['{o:Start Preshow}', 'Starts the preshow: {g:Preshow Active}.', 'Orange.', 'L2'],
   ['{o:Unload TV Room}', 'Sends the guests out towards the elevators: {g:Unload Active}.', 'Orange, and the other room does **not** read Unload Active.', 'L3'],
-  [['{w:Entrance Closed}', '{w:Exit Closed}'], 'The room\'s doors, worked by Automatic Doors.', '**Never.**', '—'],
+  [['{w:Entrance Closed}', '{w:Exit Closed}'], 'Worked by Automatic Doors (Closed / Moving / Open).', '**Never.**', '—'],
   { section: 'ELEVATOR: one set each in Elevators 1, 2 and 3' },
   ['{gr:Elevator 1 Disabled}', 'Puts the elevator in service (green when on).', 'Elevator 1: start-up. Elevator 2 / 3: right after Elevator 1 / 2\'s first load. **Never when green.**', 'S3, L0'],
-  ['{w:Doors Closed}', 'Opens the doors ({o:Doors Moving}, then {g:Doors Open}); boards nobody. They close by themselves once the elevator is full.', 'White, and Loaded is **below 21**.', 'L5'],
+  ['{w:Doors Closed}', 'Opens the doors ({o:Doors Moving}, then {g:Doors Open}); boards nobody. They close by themselves when full.', 'White, and Loaded is **below 21**.', 'L5'],
   ['{o:Load Elevator}', 'Lets the waiting guests in: {g:Loading Active} until full.', 'Orange, and Waiting reads **21**.', 'L4'],
   ['{bg:Dispatch Elevator}', 'Sends the elevator on its ride. Turns {bo:bright orange} and locks the track until it is back.', 'Bright green, and Track reads Track Ready. **One elevator per Track Ready.**', 'L1'],
   { section: 'RIDECONTROL' },
   ['{dw:Attraction Closed}', 'Opens the attraction: {w:Attraction Active}. A second press closes it.', 'At start-up; again only if it reads Attraction Closed.', 'S1, U2'],
   ['{g:Automatic Doors}', 'Works the TV-room doors. **Must stay green.**', 'Only if it is grey while the attraction is Active.', 'S2, U4'],
-  [['{g:Track Ready}  {rd:Track Locked}', 'Daytime, Show Fullscreen, Ride SFX, TV Room Sound, BGM'], ['Track is an indicator: read it at L1, never press it.', 'The five toggles are not used by this procedure.'], '**Never.** Leave the toggles as found.', '—'],
+  [['{g:Track Ready}  {rd:Track Locked}', 'Daytime, Show Fullscreen, Ride SFX, TV Room Sound, BGM'], ['Track: an indicator, read at L1.', 'The five toggles: not used.'], '**Never.** Leave the toggles as found, whatever they read.', '—'],
 ]));
 
 // 4. Flowchart
@@ -197,15 +195,15 @@ body.push(table([700, 2300, 4380, 2700], ['Step', 'Look at', 'Do', 'You should t
   ['**S4**', 'The checklist below.', 'Leave TV Room 2, Elevator 2 and Elevator 3 **off** for now. Each one is switched on at the moment the checklist gives. Go to the operating loop, 5.3.', 'The units come into service one at a time.'],
 ]));
 body.push(gap(3));
-body.push(P('**Start-up checklist.** Tick each box as you do it:', { para: { spacing: { after: 60 } } }));
-body.push(box('Straight after your **first** press of {w:Load TV Room} on **TV Room 1** (L6): press {gr:TVR2 Disabled}.'));
-body.push(box('Straight after your **first** press of {o:Load Elevator} on **Elevator 1** (L4): press {gr:Elevator 2 Disabled}.'));
-body.push(box('Straight after your **first** press of {o:Load Elevator} on **Elevator 2** (L4): press {gr:Elevator 3 Disabled}.'));
-body.push(P('A ticked box means that unit should now be in service for the rest of the day. If it ever reads Disabled, step L0 switches it back on. This staged start is how the reference configuration was run (Appendix A).', { run: { size: 20, italics: true } }));
+body.push(P('**Start-up checklist.** Tick a box the moment its load happens, then make its press straight away:', { para: { spacing: { after: 60 } } }));
+body.push(box('**TV Room 1 loaded** for the first time (L6). Straight away: press {gr:TVR2 Disabled}.'));
+body.push(box('**Elevator 1 loaded** for the first time (L4). Straight away: press {gr:Elevator 2 Disabled}.'));
+body.push(box('**Elevator 2 loaded** for the first time (L4). Straight away: press {gr:Elevator 3 Disabled}.'));
+body.push(P('Once a box is ticked, the unit it names after "press" should be in service for the rest of the day. If it reads Disabled at any later scan, step L0 switches it on. This staged start is how the reference configuration was run (Appendix A).', { run: { size: 20, italics: true } }));
 
 body.push(H2('5.3 Operating loop (repeat for the rest of the day)'));
 body.push(P('Scan the panel in the order L0 to L6. At each step, check **every unit** the step names. If the cue is there, press the button **once**, then go on to the next step. After L6, go back to L0. If nothing is ready, keep watching the panel.'));
-body.push(bullet('**Order.** When several cues are ready at once, this order decides which comes first. Dispatch (L1) comes early because all three elevators share one track.'));
+body.push(bullet('**Order.** Make **every** press that is due in one scan, in step order L0 to L6. Within a step, take the units in number order. Dispatch (L1) comes early because all three elevators share one track.'));
 body.push(bullet('**Busy units.** A unit showing green (Loading Active, Preshow Active, Unload Active) is busy. Leave it until it shows a cue.'));
 body.push(bullet('**New cues.** If a press creates a new cue, for example a unit you have just switched on, you will meet it at its step or on the next scan. A checklist press is the exception: make it **straight after** the first load it follows.'));
 
@@ -220,15 +218,15 @@ function stepTable(id, title, rows) {
   return [new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: SW, rows: trs }), gap(4)];
 }
 body.push(...stepTable('L0', 'Keep the right units in service', [
-  ['Look at', 'The Enabled/Disabled switch of each TV room and elevator.'],
-  ['Cue', 'A unit that should be in service reads {gr:Disabled} (grey). TV Room 1 and Elevator 1 should **always** be in service; TV Room 2, Elevator 2 and Elevator 3 once their checklist box is ticked.'],
-  ['Press', 'Its {gr:Disabled} switch, once.'],
-  ['You then see', 'It reads Enabled (green).'],
+  ['Look at', 'The Enabled/Disabled switch of each TV room and elevator, and Automatic Doors.'],
+  ['Cue', 'A unit that should be in service reads {gr:Disabled} (grey). TV Room 1 and Elevator 1: **always**. TV Room 2: once TV Room 1 has been loaded. Elevator 2: once Elevator 1 has been loaded. Elevator 3: once Elevator 2 has been loaded. (These are the ticked checklist boxes.) Also: {gr:Automatic Doors} reads grey.'],
+  ['Press', 'Its {gr:Disabled} switch, once. Automatic Doors: press it once.'],
+  ['You then see', 'It turns green.'],
   ['Never', 'Press a switch that reads Enabled (green): that takes the unit out of service.'],
 ]));
 body.push(...stepTable('L1', 'Dispatch an elevator', [
   ['Look at', 'Dispatch Elevator on each elevator, and Track.'],
-  ['Cue', 'Dispatch Elevator is {bg:bright green} **and** Track reads {g:Track Ready}.'],
+  ['Cue', 'Dispatch Elevator is {bg:bright green} **and** Track reads {g:Track Ready}. This holds even while that elevator\'s doors still read Doors Moving.'],
   ['Press', '{bg:Dispatch Elevator}, on **one elevator only**. If more than one is bright green, choose the **lowest-numbered**.'],
   ['You then see', 'It turns {bo:bright orange} and Track reads {rd:Track Locked} until the elevator is back. Dispatch the next elevator only when Track reads Track Ready again.'],
   ['Never', 'Press Dispatch Elevator while Track reads Track Locked.'],
@@ -277,10 +275,10 @@ body.push(P('Keep running the operating loop until the simulator ends the day. D
 body.push(H1('6. Unusual situations', true));
 body.push(P('**Basis** says how each response is known. **Observed**: seen in the simulator. **Confirmed**: confirmed by the engineering team from simulator testing. **Untested**: engineering judgement that has not been tried in the simulator; report the outcome so the procedure can be updated.'));
 body.push(table([720, 2300, 5640, 1420], ['#', 'Situation', 'What to do', 'Basis'], [
-  ['**U1**', 'A button has not changed a couple of seconds after you pressed it.', 'On your next scan, check the cue is still there. If it is, press **once** more. Never press repeatedly: Attraction, the Enabled switches and Doors undo themselves on a second press.', 'Untested'],
-  ['**U2**', 'Attraction reads {dw:Attraction Closed} during the day. Every button is grey.', 'Press Attraction once and wait for {w:Attraction Active}. Press nothing else until it does. Then carry on from S2: check Automatic Doors, and L0 switches the units back on.', 'Untested'],
+  ['**U1**', 'A button has not changed a couple of seconds after you pressed it.', 'Wait about two seconds. On your next scan, if the cue is still there, press **once** more. Never press repeatedly: Attraction, the Enabled switches and Doors undo themselves on a second press.', 'Untested'],
+  ['**U2**', 'Attraction reads {dw:Attraction Closed} during the day. The TV room and elevator buttons are grey.', 'Press Attraction once and wait for {w:Attraction Active}. Press nothing else until it does. Then carry on from S2: check Automatic Doors, and L0 switches the units back on.', 'Untested'],
   ['**U3**', 'A unit\'s switch reads Disabled (grey), but it should be in service.', 'Step L0: press its {gr:Disabled} switch once.', 'Untested'],
-  ['**U4**', '{gr:Automatic Doors} is grey.', 'Press it once; it turns green. The procedure relies on it to open and close the TV-room doors.', 'Untested'],
+  ['**U4**', '{gr:Automatic Doors} is grey while the attraction reads Active.', 'Press it once (step L0); it turns green. The procedure relies on it to open and close the TV-room doors.', 'Untested'],
   ['**U5**', 'More than one Dispatch Elevator is bright green.', 'Dispatch the lowest-numbered elevator. Dispatch the next when Track reads Track Ready again.', 'Observed: dispatch locks the track'],
   ['**U6**', 'Both Unload TV Room buttons are orange.', 'Unload TV Room 1. Unload TV Room 2 when TV Room 1 no longer reads Unload Active.', 'Confirmed'],
   ['**U7**', 'You pressed Load TV Room and nothing happened.', 'The room is not empty yet. Wait for its Loaded to read 0, then press again.', 'Confirmed'],

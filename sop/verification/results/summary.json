@@ -1,0 +1,15 @@
+{
+ "paragraphs": [
+  "To check that someone holding only this document can follow it, VESL gave it to independent readers: smaller AI language models with no access to the engineering work, the controller or each other. Each reader received this document, panel situations (real simulator screenshots and written descriptions of the panel) and a start-up checklist for each situation, and had to say which buttons to press at that moment. A situation counts as correct only if the reader chose exactly the right buttons: nothing missed, nothing extra.",
+  "Each round's feedback was used to revise the document. Round 2 used new readers and added 18 situations that were not used for any revision. The issues raised in round 2 were wording only; they are fixed in this issue without changing any step, and round 3 checks the final text."
+ ],
+ "table": {
+  "widths": [1500, 3780, 1600, 1600, 1600],
+  "header": ["Round", "Document and readers", "Situations", "Correct", "Score"],
+  "rows": [
+   ["1", "First draft; 3 readers", "18", "51 / 54", "94%"],
+   ["2", "Revised draft; 3 new readers", "36 (18 held out)", "104 / 108", "96%"],
+   ["", "of which: held-out situations only", "18", "53 / 54", "98%"]
+  ]
+ }
+}
