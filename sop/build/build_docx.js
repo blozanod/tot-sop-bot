@@ -219,7 +219,7 @@ function stepTable(id, title, rows) {
 }
 body.push(...stepTable('L0', 'Keep the right units in service', [
   ['Look at', 'The Enabled/Disabled switch of each TV room and elevator, and Automatic Doors.'],
-  ['Cue', 'A unit that should be in service reads {gr:Disabled} (grey). TV Room 1 and Elevator 1: **always**. TV Room 2: once TV Room 1 has been loaded. Elevator 2: once Elevator 1 has been loaded. Elevator 3: once Elevator 2 has been loaded. (These are the ticked checklist boxes.) Also: {gr:Automatic Doors} reads grey.'],
+  ['Cue', 'A unit that should be in service reads {gr:Disabled} (grey). **TV Room 1 and Elevator 1: always, all day, not only at start-up.** TV Room 2 / Elevator 2 / Elevator 3: once TV Room 1 / Elevator 1 / Elevator 2 has had its first load, i.e. its checklist box is ticked. Also: {gr:Automatic Doors} reads grey.'],
   ['Press', 'Its {gr:Disabled} switch, once. Automatic Doors: press it once.'],
   ['You then see', 'It turns green.'],
   ['Never', 'Press a switch that reads Enabled (green): that takes the unit out of service.'],
